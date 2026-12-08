@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+backend/.venv/
+
+# App data (uploads, job outputs, SQLite database) - never commit
+data/
+
+# Build output
+frontend/dist/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Test output
+frontend/test-results/
+frontend/playwright-report/
+frontend/e2e/.fixtures/
+
+# Editors / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.log

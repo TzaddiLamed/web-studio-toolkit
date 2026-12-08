@@ -1,0 +1,17 @@
+# Runtime dependencies for the Studio Toolkit backend.
+# Install with the virtual environment ACTIVE:
+#   .venv\Scripts\Activate.ps1   (Windows PowerShell)
+#   pip install -r requirements.txt
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+sqlmodel>=0.0.22
+pillow>=11.3        # 11.3+ ships native AVIF support
+pillow-heif>=0.18   # HEIC/HEIF (iPhone photo) input
+blurhash>=1.1.4     # BlurHash placeholders (Responsive Set)
+numpy>=1.26         # fast pixel math (background removal, palettes)
+resvg-py>=0.5       # render SVG to pixels (no Cairo needed on Windows)
+scour>=0.38         # SVG optimizer (SVG Tools)
+fonttools>=4.50     # font subsetting / conversion (Fonts)
+brotli>=1.1         # WOFF2 compression for fonttools
+rembg[cpu]>=2.0.60  # AI background removal (Logo Prep). Model downloads on first use (~170 MB)

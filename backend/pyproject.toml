@@ -1,0 +1,18 @@
+[project]
+name = "studio-toolkit-backend"
+version = "0.11.0"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+# Slow tests (e.g. ones that download AI models) are skipped by default.
+# Run them with:  pytest -m slow
+addopts = "-m 'not slow' -q"
+markers = [
+    "slow: tests that are slow or need network/model downloads",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning:pillow_heif.*",
+    "ignore:Using `httpx` with `starlette.testclient`",
+]

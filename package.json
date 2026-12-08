@@ -1,0 +1,22 @@
+{
+  "name": "studio-toolkit",
+  "private": true,
+  "version": "0.11.0",
+  "description": "Web Studio Toolkit: a personal control panel of web-design utility tools (images, brand, design, handoff).",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "concurrently -k -n api,web -c blue,magenta \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "node scripts/py.mjs -m uvicorn app.main:app --reload --reload-dir backend/app --port 8765 --app-dir backend",
+    "dev:web": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "start": "npm run build && node scripts/py.mjs -m uvicorn app.main:app --port 8765 --app-dir backend",
+    "test": "npm run test:api && npm run test:web && npm run test:e2e",
+    "test:api": "node scripts/py.mjs -m pytest backend",
+    "test:web": "npm --prefix frontend run test",
+    "test:e2e": "npm --prefix frontend run test:e2e",
+    "lint": "npm --prefix frontend run lint && npm --prefix frontend run typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.5"
+  }
+}
