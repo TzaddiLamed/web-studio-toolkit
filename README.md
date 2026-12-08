@@ -95,5 +95,3 @@ Tool Suite/
 ```
 
 **Want to add or change a tool?** Read [docs/developer/ADDING_A_TOOL.md](docs/developer/ADDING_A_TOOL.md).
-
-> **OneDrive note:** this folder lives in OneDrive. `node_modules`, `backend/.venv` and `data/` contain many files that OneDrive will try to sync. If syncing gets slow, exclude those folders or move the project out of OneDrive.
